@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jenitha Murthati | Pharm.D | Medical Writing & Pharmacovigilance</title>
+    <!-- Fonts: Serif for headings, Sans-serif for body -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1B4D3E; /* Dark Green */
+            --text-color: #2D2D2D;
+            --bg-color: #FFFFFF;
+            --light-gray: #F9F9F9;
+            --border-color: #E0E0E0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        header {
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 100;
+        }
+
+        nav {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            color: var(--primary-color);
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            margin-left: 2rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            background-color: var(--light-gray);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero h2 {
+            font-size: 1.4rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            color: #555;
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            max-width: 800px;
+            margin: 0 auto 2.5rem auto;
+            font-size: 1.1rem;
+            color: var(--text-color);
+            line-height: 1.8;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 2px;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #143a2f;
+        }
+
+        /* Portfolio Grid */
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background: var(--primary-color);
+            margin: 10px auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .card {
+            border: 1px solid var(--border-color);
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: #fff;
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+        }
+
+        .card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+            line-height: 1.3;
+        }
+
+        .card p {
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        .btn-small {
+            font-size: 0.8rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--primary-color);
+            align-self: flex-start;
+        }
+
+        /* Publications */
+        .pub-block {
+            border-left: 5px solid var(--primary-color);
+            padding: 1.5rem 2rem;
+            background: var(--light-gray);
+            margin-bottom: 2rem;
+        }
+
+        .pub-date {
+            font-weight: 600;
+            color: #888;
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .pub-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            word-break: break-all;
+        }
+
+        /* Skills */
+        .skills-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .skills-column h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .skills-list {
+            list-style: none;
+        }
+
+        .skills-list li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+            font-size: 1rem;
+        }
+
+        .skills-list li::before {
+            content: "→";
+            color: var(--primary-color);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* Certifications */
+        .cert-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem 4rem;
+        }
+
+        .cert-list li {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .cert-name { font-weight: 600; }
+        .cert-org { color: #666; font-size: 0.9rem; }
+
+        /* Contact */
+        .contact-info {
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        .contact-info p {
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            padding: 4rem 0;
+            background: var(--light-gray);
+            border-top: 1px solid var(--border-color);
+            font-size: 0.85rem;
+            color: #777;
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 768px) {
+            .skills-container, .cert-list { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.5rem; }
+            nav { flex-direction: column; gap: 1rem; }
+            .nav-links a { margin: 0 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo"><strong>JENITHA MURTHATI</strong></div>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#portfolio">Portfolio</a>
+                <a href="#publications">Publications</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <h1>Jenitha Murthati</h1>
+        <h2>Pharm.D | Medical Writer & Pharmacovigilance Specialist</h2>
+        <p>
+            Pharm.D candidate at JNTUA (2027) with hands-on experience in scientific and medical writing, clinical data interpretation, and structured literature review. Co-author on a peer-reviewed study published in Frontiers in Health Informatics (2024). Certified in Scientific Writing (SWAYAM NPTEL) and proficient in Zotero, PubMed, ICH-GCP guidelines, and AI-assisted writing workflows. Available for freelance medical writing assignments.
+        </p>
+        <a href="#portfolio" class="btn">View Portfolio Samples</a>
+    </section>
+
+   <section id="portfolio">
+    <h2 class="section-title">Writing Samples</h2>
+    <div class="grid">
+
+        <!-- Card 1 -->
+        <div class="card">
+            <div>
+                <h3>Pharmacovigilance & Drug Safety Review</h3>
+                <p>Literature-based overview discussing the importance of pharmacovigilance systems in improving medication safety and ADR reporting practices.</p>
+            </div>
+            <a href="https://1drv.ms/u/c/1675a126dd325def/IQDFY4bifETES5H3-QBxQFwbAem3fEpu4nQExKGxBWvB9wU?e=Qr4RFc" target="_blank" class="btn-small">Read Full Sample</a>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card">
+            <div>
+                <h3>ICSR Narrative Writing Sample</h3>
+                <p>Structured Individual Case Safety Report narrative prepared using standard pharmacovigilance documentation principles and clinical event chronology.</p>
+            </div>
+            <a href="https://1drv.ms/w/c/1675a126dd325def/IQBRXxFQpw7dRLZyvzOh5vxqAX1ZwK1Aui8rX9TtxHhNloQ?e=TJP5Mc" target="_blank" class="btn-small">Read Sample</a>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card">
+            <div>
+                <h3>Targeted Literature Review (TLR)</h3>
+                <p>Focused evidence synthesis was developed using scientific databases and structured review methodology for clinical and pharmacological evaluation.</p>
+            </div>
+            <a href="https://1drv.ms/w/c/1675a126dd325def/IQCQgsTzfLWoRI28NYVWjWCXAVAgnfczzZb_ddMZ-UkUP6E?e=hp1YsR" target="_blank" class="btn-small">Read Sample</a>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="card">
+            <div>
+                <h3>ADR Narrative: Paracetamol Hepatotoxicity</h3>
+                <p>Adverse Drug Reaction narrative outlining patient presentation, suspected medication involvement, and clinical outcome assessment.</p>
+            </div>
+            <a href="https://1drv.ms/w/c/1675a126dd325def/IQDhLMtblZuOTrDXiGz0A0MqAT-WzRYXjF6HBRsUmgGyKik?e=DeV9Oo" target="_blank" class="btn-small">Read Sample</a>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="card">
+            <div>
+                <h3>Drug Safety Profile of Paracetamol</h3>
+                <p>In-depth safety assessment of paracetamol covering therapeutic dosing, hepatotoxicity risks, and evidence-based overdose management guidelines. Reviews pharmacological mechanisms, adverse effect data, and key regulatory safety considerations for clinical practice.</p>
+            </div>
+            <a href="https://1drv.ms/w/c/1675a126dd325def/IQAyJwWICConQpuFB_mMIsccARABwpwqqUo9bE_89awr-8Y?e=GhLVD1" target="_blank" class="btn-small">Read Sample</a>
+        </div>
+
+    </div>
+</section>
+    <section id="publications">
+        <h2 class="section-title">Peer-Reviewed Publications</h2>
+        <div class="pub-block">
+            <span class="pub-date">2024</span>
+            <h3>A Comparative Study on Safety Profile and Efficacy of Fondaparinux and Enoxaparin in STEMI Patients</h3>
+            <p style="margin-bottom: 10px;"><em>Frontiers in Health Informatics</em> | Co-authored by Jenitha Murthati</p>
+            <p><strong>Full Article:</strong> <a href="https://healthinformaticsjournal.com/index.php/IJMI/article/view/2276/2209" target="_blank" class="pub-link">View Journal Publication</a></p>
+        </div>
+    </section>
+
+    <section id="skills" style="background-color: var(--light-gray);">
+        <h2 class="section-title">Technical Expertise</h2>
+        <div class="skills-container">
+            <div class="skills-column">
+                <h3>Medical Writing</h3>
+                <ul class="skills-list">
+                    <li>PSUR (Periodic Safety Update Reports)</li>
+                    <li>ICSR Narratives</li>
+                    <li>Structured Literature Reviews</li>
+                    <li>Regulatory Writing</li>
+                    <li>MedDRA Coding</li>
+                    <li>Zotero & Reference Management</li>
+                </ul>
+            </div>
+            <div class="skills-column">
+                <h3>Pharmacovigilance</h3>
+                <ul class="skills-list">
+                    <li>ICSR Triage & Processing</li>
+                    <li>Causality Assessment (WHO-UMC)</li>
+                    <li>ADR Reporting & Monitoring</li>
+                    <li>ICH E2A, E2B, E2C Guidelines</li>
+                    <li>Clinical Data Interpretation</li>
+                    <li>ICH-GCP Compliance</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="certifications">
+        <h2 class="section-title">Certifications</h2>
+        <ul class="cert-list">
+            <li>
+                <span class="cert-name">Scientific Writing (NPTEL)</span>
+                <span class="cert-org">SWAYAM | 2026</span>
+            </li>
+            <li>
+                <span class="cert-name">Virtual Medical Writing Internship</span>
+                <span class="cert-org">Yuva Internship | April 2026</span>
+            </li>
+            <li>
+                <span class="cert-name">Prompt Engineering for ChatGPT</span>
+                <span class="cert-org">Great Learning | May 2026</span>
+            </li>
+            <li>
+                <span class="cert-name">GCP CITI Program</span>
+                <span class="cert-org">In Progress</span>
+            </li>
+        </ul>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-info">
+            <p>Professional inquiries regarding medical writing or pharmacovigilance projects can be directed via the channels below.</p>
+            <p><strong>Email:</strong> <a href="mailto:jenithamurthati@gmail.com">jenithamurthati@gmail.com</a></p>
+            <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/jenitha-murthati-9b097025b" target="_blank">linkedin.com/in/jenitha-murthati</a></p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Jenitha Murthati | Pharm.D Portfolio</p>
+        <p style="font-size: 0.7rem; margin-top: 10px; text-transform: uppercase;">Clinical Research | Drug Safety | Medical Communications</p>
+    </footer>
+
+</body>
+</html>
